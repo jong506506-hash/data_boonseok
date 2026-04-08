@@ -1,0 +1,45 @@
+plugins {
+	// Core plugins for a Java + Spring Boot backend project.
+	id 'java'
+	id 'org.springframework.boot' version '4.0.5'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+// Base group identifier used by the project and package namespace.
+group = 'com.juteak'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		// Keep builds consistent even when local machines have different JDKs installed.
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	// Download third-party libraries from Maven Central.
+	mavenCentral()
+}
+
+dependencies {
+	// Web MVC starter for building REST APIs and controllers.
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+
+	// JPA gives us entity-based table design for the CSV datasets we will import later.
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+	// Embedded H2 keeps local development and tests simple before PostgreSQL is attached.
+	runtimeOnly 'com.h2database:h2'
+
+	// Commons CSV keeps import parsing stable even when source rows contain quoted commas.
+	implementation 'org.apache.commons:commons-csv:1.14.1'
+
+	// Test support for verifying the application starts correctly.
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+	// Use the JUnit 5 platform when running tests.
+	useJUnitPlatform()
+}
